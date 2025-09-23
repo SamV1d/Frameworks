@@ -1,0 +1,14 @@
+version: '3'
+
+services:
+  db:
+    image: postgres:13-trixie
+    restart: always
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_PASSWORD: ${12345}
+      POSTGRES_DB: ${trueq}
+    container_name: trueq
+    volumes:
+      - ./postgres:/var/lib/postgresql/data
